@@ -1,0 +1,37 @@
+global:
+  domain: argocd.localtest.me
+
+configs:
+  params:
+    # Run server over plain HTTP so NGINX Ingress can terminate traffic without TLS passthrough
+    server.insecure: true
+
+# Disable optional components to keep local kind resource usage low
+dex:
+  enabled: false
+
+notifications:
+  enabled: false
+
+applicationSet:
+  enabled: false
+
+server:
+  replicas: 1
+  ingress:
+    enabled: true
+    ingressClassName: nginx
+    hostname: argocd.localtest.me
+    paths:
+      - /
+    pathType: Prefix
+    tls: false
+
+controller:
+  replicas: 1
+
+repoServer:
+  replicas: 1
+
+redis:
+  enabled: true
