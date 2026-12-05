@@ -9,7 +9,7 @@ app = Flask(__name__)
 def hello_world():
     now = datetime.now()
     date_time = now.strftime("%m/%d/%Y, %H:%M:%S")
-    return jsonify({'hostname': socket.gethostname(), "message": date_time})
+    return jsonify({'hostname': socket.gethostname(), "time": date_time, "message": "Hello, Fellow Human!"})
 
 
 @app.route("/api/v1/healthz")
