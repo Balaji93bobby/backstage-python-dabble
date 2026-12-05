@@ -34,11 +34,25 @@ jobs:
           file: ./python-app/Dockerfile
           push: true
           tags: balaji93bobby/python-app:${{ steps.sha.outputs.short }}
-
+    outputs:
+      short: ${{ steps.sha.outputs.short }}
   cd:
     needs: ci
     runs-on: self-hosted
+    permissions:
+      contents: write
+
     steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Push Docker tag to Python Helm Values
+        run: |
+          sed -i 's|^\(\s*tag:\s*\).*|\1"${{ needs.ci.outputs.short }}"|' python-app/helm/values.yaml
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
+          git add python-app/helm/values.yaml
+          git diff --staged --quiet || (git commit -m "chore: update python-app image tag to ${{ needs.ci.outputs.short }} [skip ci]" && git push)
       - name: Install Argo CD CLI
         run: |
           mkdir -p "$HOME/.local/bin"
@@ -57,5 +71,6 @@ jobs:
             --grpc-web \
             --username admin \
             --password ${{ secrets.ARGOCD_PASSWORD }}
-          argocd app sync python-app
+          argocd app sync python-app --grpc-web
+          argocd app wait python-app --health --timeout 120 --grpc-web
 
