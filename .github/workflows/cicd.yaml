@@ -48,10 +48,11 @@ jobs:
 
       - name: Push Docker tag to Python Helm Values
         run: |
-          sed -i 's|^\(\s*tag:\s*\).*|\1"${{ needs.ci.outputs.short }}"|' python-app/helm/values.yaml
+          VALUES_FILE="python-app/kubernetes-manifests/helm-charts/python-app/values.yaml"
+          sed -i 's|^\(\s*tag:\s*\).*|\1"${{ needs.ci.outputs.short }}"|' "$VALUES_FILE"
           git config user.name "${{ github.actor }}"
           git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
-          git add python-app/helm/values.yaml
+          git add "$VALUES_FILE"
           git diff --staged --quiet || (git commit -m "chore: update python-app image tag to ${{ needs.ci.outputs.short }} [skip ci]" && git push)
       - name: Install Argo CD CLI
         run: |
