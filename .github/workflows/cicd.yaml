@@ -50,7 +50,7 @@ jobs:
 
       - name: Argocd APP Sync
         env:
-          ARGOCD_SERVER: myargocd-server.argocd.svc.cluster.local:80
+          ARGOCD_SERVER: my-argocd-server.argocd.svc.cluster.local:80
         run: | 
           argocd login "${ARGOCD_SERVER}" \
             --plaintext \
