@@ -19,4 +19,4 @@ def health():
 
 if __name__ == '__main__':
     app.run(host="0.0.0.0")
-#ci trigger v2
+#ci trigger v3 self hosted
