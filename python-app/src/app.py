@@ -5,8 +5,8 @@ import socket
 app = Flask(__name__)
 
 
-@app.route('/api/v1/details')
-def hello_world():
+@app.route('/api/v1/info')
+def info():
     now = datetime.now()
     date_time = now.strftime("%m/%d/%Y, %H:%M:%S")
     return jsonify({'hostname': socket.gethostname(), 
