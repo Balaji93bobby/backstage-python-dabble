@@ -1,8 +1,18 @@
 apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
-  name: ${{ values.name | dump }}
+  name: python-app
+  description: A python-app that displays time
+  annotations:
+    github.com/project-slug: balaji93bobby/backstage-python-dabble
+    backstage.io/kubernetes-id: python-app
+    argocd/app-name: python-app
+  tags:
+    - python
+    - flask
+    - kind
+    - argocd
 spec:
   type: service
-  owner: user:guest
+  owner: platform-team
   lifecycle: experimental

@@ -35,6 +35,7 @@ Common labels
 */}}
 {{- define "python-app.labels" -}}
 helm.sh/chart: {{ include "python-app.chart" . }}
+backstage.io/kubernetes-id: python-app
 {{ include "python-app.selectorLabels" . }}
 {{- if .Chart.AppVersion }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
