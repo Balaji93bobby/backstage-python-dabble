@@ -1,0 +1,19 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: platform-team
+  description: Local Platform Engineering Team
+spec:
+  type: team
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: balaji93bobby
+spec:
+  profile:
+    displayName: Balaji Jayakumar
+    email: balaji93bobby@gmail.com
+  memberOf:
+    - platform-team
