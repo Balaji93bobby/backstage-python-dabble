@@ -1,0 +1,15 @@
+site_name: 'Python-app'
+site_description: 'Main Documentation for Python App'
+repo_url: https://github.com/balaji93bobby/backstage-python-dabble
+edit_uri: edit/main/docs
+
+plugins:
+  - techdocs-core
+  - redirects:
+      redirect_maps:
+        'index.md': 'docs/index.md'
+
+# For sidebar navigation on https://backstage.io/, see `microsite/sidebars.js`
+nav:
+  - Overview:
+      - Getting Started: 'docs/index.md'
