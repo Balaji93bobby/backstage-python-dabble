@@ -1,4 +1,12 @@
 apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: local-idp-demo
+  description: Local GitOps and IDP demonstration system
+spec:
+  owner: platform-team
+---
+apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
   name: python-app
@@ -17,3 +25,29 @@ spec:
   type: service
   owner: platform-team
   lifecycle: experimental
+  system: local-idp-demo
+  providesApis:
+    - python-app-api
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: python-app-api
+  description: REST endpoints for python-app
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: platform-team
+  system: local-idp-demo
+  definition: |
+    openapi: 3.0.0
+    info:
+      title: Python App API
+      version: 1.0.0
+    paths:
+      /api/v1/healthz:
+        get:
+          summary: Health check endpoint
+          responses:
+            '200':
+              description: OK
